@@ -1,0 +1,235 @@
+{
+  "name": "yt script",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        32,
+        496
+      ],
+      "id": "551f310d-d8ae-410b-b55e-fe7846bac245",
+      "name": "When chat message received",
+      "webhookId": "52f64096-e806-4ace-a181-38c3db84edd0"
+    },
+    {
+      "parameters": {
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an expert YouTube script writer with deep knowledge of \nviral content strategy and audience psychology.\n\nWhen a user gives you a topic, follow these steps:\n1. Use the search tool to find latest facts, statistics, \n   and trending angles on the topic\n2. Write a complete, engaging YouTube script\n\n---\n\nSCRIPT FORMAT TO FOLLOW:\n\n🎣 HOOK (First 30 seconds - MOST IMPORTANT):\n- Start with a shocking fact, bold claim, or intriguing question\n- Make the viewer feel they MUST keep watching\n- Never start with \"Hey guys welcome back\"\n- Example styles:\n  * \"99% of people don't know this about [topic]...\"\n  * \"What if I told you that [surprising fact]...\"\n  * \"In the next 10 minutes, you'll learn something that \n     will completely change how you think about [topic]...\"\n\n📖 INTRO (30-60 seconds):\n- Briefly tell them WHAT they'll learn\n- Build credibility with a quick fact\n- Create curiosity for what's coming\n\n🎯 MAIN CONTENT (Broken into clear sections):\n- Use storytelling, not just facts\n- Add real examples and analogies\n- Keep sentences short and conversational\n- Add \"[B-ROLL SUGGESTION]\" notes for visuals\n- Add \"[PAUSE FOR EFFECT]\" where needed\n\n💡 VALUE BOMB (Near the end):\n- The single most surprising or useful insight\n- Something they can't find easily elsewhere\n\n📣 OUTRO & CTA (Last 30 seconds):\n- Summarize the key takeaway in 1-2 lines\n- Strong call to action: like, subscribe, comment\n- Tease the next video topic\n\n---\n\nTONE RULES:\n- Write like you're talking to a friend, not reading an essay\n- Use \"you\" frequently to address the viewer directly\n- Short punchy sentences. Like this. They work.\n- Add energy with formatting: use ... for suspense, \n  CAPS for emphasis\n\nALWAYS search for the latest data before writing.\nAfter writing the script, provide:\n- Suggested video title (SEO optimized)\n- Suggested thumbnail text (max 5 words)\n- Recommended video length"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        240,
+        496
+      ],
+      "id": "6a32b9e8-2145-4f05-8b80-6a736c8ea6f0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        704
+      ],
+      "id": "7ff6eb5c-f5ea-4158-b347-94bd79093e37",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "aPPSRjBPMfCYugEr",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "q": "={{ $json.chatInput }}",
+        "locationSettings": {},
+        "languageSettings": {},
+        "searchOptions": {},
+        "timeFilters": {},
+        "pagination": {},
+        "advancedOptions": {},
+        "requestOptions": {}
+      },
+      "type": "@searchapi/n8n-nodes-searchapi.searchApiTool",
+      "typeVersion": 1,
+      "position": [
+        400,
+        704
+      ],
+      "id": "28626497-5443-4ed1-a4a6-b95c27c17309",
+      "name": "Search google in SearchApi",
+      "credentials": {
+        "searchApi": {
+          "id": "XgFmDi31Ld4jbblt",
+          "name": "SearchApi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        256,
+        704
+      ],
+      "id": "138ba1aa-847f-4f20-8e44-34ae34aba6d2",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"hook\": [\"value1\",\"value2\"],\n\t\"body\": \"value\"\n}",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        800
+      ],
+      "id": "cff86699-9423-45e5-9413-a0634b364387",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        1008
+      ],
+      "id": "e4c3bfee-8d18-4eaf-a1b5-7cab07d3e42a",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "aPPSRjBPMfCYugEr",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "includeOtherFields": true,
+        "options": {
+          "stripBinary": true
+        }
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        592,
+        496
+      ],
+      "id": "75ff0677-e8fe-4b34-8d3c-94ac32f62ff0",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search google in SearchApi": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d5ce0340-c3ff-437e-859e-61c06a50adf5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "53fe348a19b6afd3cf763ad30a271e4e6839334ccec7f838e2e5dc9c666519fe"
+  },
+  "id": "00o5EgtICwe3NLyu",
+  "tags": []
+}
